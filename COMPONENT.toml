@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-false"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "false(1)-compatible no-op command"
+upstream = []
+
+[contract]
+provides = ["false"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "false integration tests green"
+next_milestone = "Maintained"
