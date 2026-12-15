@@ -3,7 +3,6 @@
 
 #![forbid(unsafe_code)]
 
-use sigmaos_false::run;
 use std::env;
 use std::io::{self, Write};
 use std::os::unix::ffi::OsStrExt;
@@ -35,7 +34,7 @@ or available locally via: info '(coreutils) false invocation'
 }
 
 fn version_text() -> &'static [u8] {
-    b"false (SigmaOS) 9.4\n\
+    b"false (GNU coreutils) 9.4\n\
 Copyright (C) 2023 Free Software Foundation, Inc.\n\
 License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\n\
 This is free software: you are free to change and redistribute it.\n\
@@ -47,19 +46,18 @@ Written by Jim Meyering.\n"
 fn main() -> ExitCode {
     let argv: Vec<Vec<u8>> = env::args_os().map(|s| s.as_bytes().to_vec()).collect();
     let prog = argv.first().map(|v| v.as_slice()).unwrap_or(b"false");
-    let args: Vec<String> = env::args().skip(1).collect();
+    let args = &argv[1..];
 
-    // --help/--version honored only as the sole operand (test.c-style
-    // direct parse, no abbreviations).
+    // GNU false never exits 0 — even --help/--version return failure.
     if args.len() == 1 {
-        if args[0] == "--help" {
+        if args[0] == b"--help" {
             let _ = io::stdout().write_all(&usage_full(prog));
-            return ExitCode::SUCCESS;
+            return ExitCode::from(1);
         }
-        if args[0] == "--version" {
+        if args[0] == b"--version" {
             let _ = io::stdout().write_all(version_text());
-            return ExitCode::SUCCESS;
+            return ExitCode::from(1);
         }
     }
-    ExitCode::from(run(&args) as u8)
+    ExitCode::from(1)
 }
