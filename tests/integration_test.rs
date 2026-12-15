@@ -1,5 +1,5 @@
-use sigmaos_false::run;
 use pretty_assertions::assert_eq;
+use sigmaos_false::run;
 
 #[test]
 fn always_fails() {
