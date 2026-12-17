@@ -24,3 +24,7 @@ cargo fmt --check
 ## Component notes
 
 - false(1)-compatible no-op command
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-false-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
