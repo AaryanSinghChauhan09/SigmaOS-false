@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  false
+- Provides:  `false`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
